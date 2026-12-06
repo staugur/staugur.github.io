@@ -1,7 +1,7 @@
 ---
 title: "诏预开放平台公告"
 date: "2021-12-15"
-showComments: true
+comment: true
 ---
 
 ## 诏预开放平台地址

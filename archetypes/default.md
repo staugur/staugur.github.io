@@ -4,11 +4,11 @@ date: {{ .Date }}
 draft: false
 tags: []
 categories: [""]
-featured_image: 
-description: 
+images: []
+description: ""
 ---
 
-
+<!--more-->
 
 <br>
 
