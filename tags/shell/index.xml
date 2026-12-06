@@ -1,1 +1,116 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>shell on 一念博客</title><link>https://blog.saintic.com/tags/shell.html</link><description>Recent content in shell on 一念博客</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><lastBuildDate>Wed, 12 Dec 2018 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.saintic.com/tags/shell/index.xml" rel="self" type="application/rss+xml"/><item><title>服务器命令审计功能</title><link>https://blog.saintic.com/blog/264.html</link><pubDate>Wed, 12 Dec 2018 00:00:00 +0000</pubDate><guid>https://blog.saintic.com/blog/264.html</guid><description>运维中，我们有时候想要记录服务器上谁登录了、干了什么，前者可以使用之前的ssh登录报警这篇文章，后者则可以参考本文。 此功能利用的是histo</description></item><item><title>月份(单词简写)转数字</title><link>https://blog.saintic.com/blog/239.html</link><pubDate>Wed, 27 Sep 2017 00:00:00 +0000</pubDate><guid>https://blog.saintic.com/blog/239.html</guid><description>function Monthly2Number() { case &amp;#34;$1&amp;#34; in Jan) echo 1;; Feb) echo 2;; Mar) echo 3;; Apr) echo 4;; May) echo 5;; Jun) echo 6;; Jul) echo 7;; Aug) echo 8;; Sep) echo 9;; Oct) echo 10;; Nev) echo 11;; Dec) echo 12;; *) exit 2;; esac } ·End·</description></item><item><title>Bash记录用户执行命令</title><link>https://blog.saintic.com/blog/235.html</link><pubDate>Sun, 20 Aug 2017 00:00:00 +0000</pubDate><guid>https://blog.saintic.com/blog/235.html</guid><description>请转到https://blog.saintic.com/blog/264.html查看服务器命令审计。 linux命令审计功能，CentOS7</description></item><item><title>ssh登录报警</title><link>https://blog.saintic.com/blog/234.html</link><pubDate>Tue, 15 Aug 2017 00:00:00 +0000</pubDate><guid>https://blog.saintic.com/blog/234.html</guid><description>如果你服务器被入侵了，该怎么做才能让自己第一时间知晓？ 答案很多，其中一个方法是ssh登陆后发送报警信息给相关人员。 ssh远程登陆自身是可以设</description></item><item><title>百度站长平台主动推送(实时)链接接口示例</title><link>https://blog.saintic.com/blog/87.html</link><pubDate>Thu, 27 Oct 2016 00:00:00 +0000</pubDate><guid>https://blog.saintic.com/blog/87.html</guid><description>我们有了自己的网站后，基本上都想办法向搜索引擎推送自己的URL。 1、Google Search Console是谷歌的搜索管理系统，添加自己的站点后goo</description></item></channel></rss>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title>Shell - 标签 - 一念博客</title><link>https://blog.saintic.com/tags/shell.html</link><description>Shell - 标签 - 一念博客</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>me@tcw.im (Hiroshi.tao)</managingEditor><webMaster>me@tcw.im (Hiroshi.tao)</webMaster><lastBuildDate>Wed, 12 Dec 2018 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.saintic.com/tags/shell.html" rel="self" type="application/rss+xml"/><item><title>服务器命令审计功能</title><link>https://blog.saintic.com/blog/264.html</link><pubDate>Wed, 12 Dec 2018 00:00:00 +0000</pubDate><author><name>Hiroshi.tao</name></author><guid>https://blog.saintic.com/blog/264.html</guid><description><![CDATA[<p>运维中，我们有时候想要记录服务器上谁登录了、干了什么，前者可以使用之前的<a href="https://blog.saintic.com/blog/234.html" target="_blank" rel="noopener noreferrer">ssh登录报警</a>这篇文章，后者则可以参考本文。</p>
+<p>此功能利用的是history命令、PROMPT_COMMAND环境变量、/etc/profile.d/扩展全局环境变量，Linux中的PROMPT_COMMAND会记录下出现提示符前面的命令，利用这个特性可以实现记录所有用户的操作记录。</p>]]></description></item><item><title>月份(单词简写)转数字</title><link>https://blog.saintic.com/blog/239.html</link><pubDate>Wed, 27 Sep 2017 00:00:00 +0000</pubDate><author><name>Hiroshi.tao</name></author><guid>https://blog.saintic.com/blog/239.html</guid><description><![CDATA[<div class="code-block highlight is-open show-line-numbers  tw:group tw:my-2">
+  <div class="
+    
+    tw:flex 
+    tw:flex-row
+    tw:flex-1 
+    tw:justify-between 
+    tw:w-full tw:bg-bgColor-secondary
+    ">      
+    <button 
+      class="
+        code-block-button
+        tw:mx-2 
+        tw:flex
+        tw:flex-row
+        tw:flex-1"
+      aria-hidden="true">
+          <span class="tw:group-[.is-open]:rotate-90 tw:transition-[transform] tw:duration-500 tw:ease-in-out tw:print:hidden! tw:w-min tw:h-min tw:my-1 tw:mx-1"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"/></svg></span>
+          <span class="tw:select-none tw:my-1! tw:block">bash</span>
+      </button>
+
+   <div class="tw:flex">
+      <button 
+        class="
+          line-number-button
+          tw:mx-2 
+          tw:hidden 
+          tw:group-[.is-open]:block 
+          tw:group-[.show-line-numbers]:text-fgColor-link 
+          tw:print:hidden!" 
+        title="Toggle line numbers"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M61.77 401l17.5-20.15a19.92 19.92 0 0 0 5.07-14.19v-3.31C84.34 356 80.5 352 73 352H16a8 8 0 0 0-8 8v16a8 8 0 0 0 8 8h22.83a157.41 157.41 0 0 0-11 12.31l-5.61 7c-4 5.07-5.25 10.13-2.8 14.88l1.05 1.93c3 5.76 6.29 7.88 12.25 7.88h4.73c10.33 0 15.94 2.44 15.94 9.09 0 4.72-4.2 8.22-14.36 8.22a41.54 41.54 0 0 1-15.47-3.12c-6.49-3.88-11.74-3.5-15.6 3.12l-5.59 9.31c-3.72 6.13-3.19 11.72 2.63 15.94 7.71 4.69 20.38 9.44 37 9.44 34.16 0 48.5-22.75 48.5-44.12-.03-14.38-9.12-29.76-28.73-34.88zM496 224H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16zm0-160H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16zm0 320H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16zM16 160h64a8 8 0 0 0 8-8v-16a8 8 0 0 0-8-8H64V40a8 8 0 0 0-8-8H32a8 8 0 0 0-7.14 4.42l-8 16A8 8 0 0 0 24 64h8v64H16a8 8 0 0 0-8 8v16a8 8 0 0 0 8 8zm-3.91 160H80a8 8 0 0 0 8-8v-16a8 8 0 0 0-8-8H41.32c3.29-10.29 48.34-18.68 48.34-56.44 0-29.06-25-39.56-44.47-39.56-21.36 0-33.8 10-40.46 18.75-4.37 5.59-3 10.84 2.8 15.37l8.58 6.88c5.61 4.56 11 2.47 16.12-2.44a13.44 13.44 0 0 1 9.46-3.84c3.33 0 9.28 1.56 9.28 8.75C51 248.19 0 257.31 0 304.59v4C0 316 5.08 320 12.09 320z"/></svg></button>
+
+      <button 
+        class="
+          wrap-code-button
+          tw:select-none 
+          tw:mx-2 
+          tw:hidden 
+          tw:group-[.is-open]:block 
+          tw:group-[.is-wrap]:text-fgColor-link 
+          tw:print:hidden!" 
+        title="Toggle code wrap"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M16 132h416c8.837 0 16-7.163 16-16V76c0-8.837-7.163-16-16-16H16C7.163 60 0 67.163 0 76v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16z"/></svg></button>
+      
+      <button 
+        class="
+          copy-code-button
+          tw:select-none
+          tw:mx-2 
+          tw:hidden
+          tw:group-[.is-open]:block
+          tw:hover:text-fgColor-link 
+          tw:print:hidden!"
+        title="Copy code">
+          <span class="copy-icon tw:block"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M433.941 65.941l-51.882-51.882A48 48 0 0 0 348.118 0H176c-26.51 0-48 21.49-48 48v48H48c-26.51 0-48 21.49-48 48v320c0 26.51 21.49 48 48 48h224c26.51 0 48-21.49 48-48v-48h80c26.51 0 48-21.49 48-48V99.882a48 48 0 0 0-14.059-33.941zM266 464H54a6 6 0 0 1-6-6V150a6 6 0 0 1 6-6h74v224c0 26.51 21.49 48 48 48h96v42a6 6 0 0 1-6 6zm128-96H182a6 6 0 0 1-6-6V54a6 6 0 0 1 6-6h106v88c0 13.255 10.745 24 24 24h88v202a6 6 0 0 1-6 6zm6-256h-64V48h9.632c1.591 0 3.117.632 4.243 1.757l48.368 48.368a6 6 0 0 1 1.757 4.243V112z"/></svg></span>
+          <span class="check-icon tw:hidden"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"/></svg></span>
+      </button>
+        
+      <button 
+        class="
+          tw:select-none 
+          tw:mx-2 
+          tw:block 
+          tw:group-[.is-open]:hidden 
+          tw:print:hidden!" 
+        disabled
+        aria-hidden="true"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M328 256c0 39.8-32.2 72-72 72s-72-32.2-72-72 32.2-72 72-72 72 32.2 72 72zm104-72c-39.8 0-72 32.2-72 72s32.2 72 72 72 72-32.2 72-72-32.2-72-72-72zm-352 0c-39.8 0-72 32.2-72 72s32.2 72 72 72 72-32.2 72-72-32.2-72-72-72z"/></svg></button>
+    </div>
+  </div>
+  <pre style="counter-reset: codeblock;" class="tw:block tw:m-0 tw:p-0"><code 
+    id="codeblock-id-1" 
+    class="
+      chroma 
+      tw:block! 
+      tw:p-0
+      tw:m-0
+      tw:transition-[max-height] 
+      tw:duration-500 
+      tw:ease-in-out 
+      tw:group-[.is-closed]:max-h-0! 
+      tw:group-[.is-wrap]:text-wrap
+      tw:overflow-y-hidden
+      tw:overflow-x-auto
+      tw:scrollbar-thin
+      "><span class="line"><span class="cl"><span class="k">function</span> Monthly2Number<span class="o">()</span> <span class="o">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">case</span> <span class="s2">&#34;</span><span class="nv">$1</span><span class="s2">&#34;</span> in
+</span></span><span class="line"><span class="cl">        Jan<span class="o">)</span> <span class="nb">echo</span> 1<span class="p">;;</span>
+</span></span><span class="line"><span class="cl">        Feb<span class="o">)</span> <span class="nb">echo</span> 2<span class="p">;;</span>
+</span></span><span class="line"><span class="cl">        Mar<span class="o">)</span> <span class="nb">echo</span> 3<span class="p">;;</span>
+</span></span><span class="line"><span class="cl">        Apr<span class="o">)</span> <span class="nb">echo</span> 4<span class="p">;;</span>
+</span></span><span class="line"><span class="cl">        May<span class="o">)</span> <span class="nb">echo</span> 5<span class="p">;;</span>
+</span></span><span class="line"><span class="cl">        Jun<span class="o">)</span> <span class="nb">echo</span> 6<span class="p">;;</span>
+</span></span><span class="line"><span class="cl">        Jul<span class="o">)</span> <span class="nb">echo</span> 7<span class="p">;;</span>
+</span></span><span class="line"><span class="cl">        Aug<span class="o">)</span> <span class="nb">echo</span> 8<span class="p">;;</span>
+</span></span><span class="line"><span class="cl">        Sep<span class="o">)</span> <span class="nb">echo</span> 9<span class="p">;;</span>
+</span></span><span class="line"><span class="cl">        Oct<span class="o">)</span> <span class="nb">echo</span> 10<span class="p">;;</span>
+</span></span><span class="line"><span class="cl">        Nev<span class="o">)</span> <span class="nb">echo</span> 11<span class="p">;;</span>
+</span></span><span class="line"><span class="cl">        Dec<span class="o">)</span> <span class="nb">echo</span> 12<span class="p">;;</span>
+</span></span><span class="line"><span class="cl">        *<span class="o">)</span>   <span class="nb">exit</span> 2<span class="p">;;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">esac</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span></span></span></code></pre>
+</div>
+<br>
+<center>  ·End·  </center>]]></description></item><item><title>Bash记录用户执行命令</title><link>https://blog.saintic.com/blog/235.html</link><pubDate>Sun, 20 Aug 2017 00:00:00 +0000</pubDate><author><name>Hiroshi.tao</name></author><guid>https://blog.saintic.com/blog/235.html</guid><description><![CDATA[<blockquote>
+  <p>请转到<a href="https://blog.saintic.com/blog/264.html" target="_blank" rel="noopener noreferrer">https://blog.saintic.com/blog/264.html</a>查看服务器命令审计。</p>
+
+</blockquote><p>linux命令审计功能，CentOS7下测试，记录所有用户的命令操作。</p>]]></description></item><item><title>ssh登录报警</title><link>https://blog.saintic.com/blog/234.html</link><pubDate>Tue, 15 Aug 2017 00:00:00 +0000</pubDate><author><name>Hiroshi.tao</name></author><guid>https://blog.saintic.com/blog/234.html</guid><description><![CDATA[<p>如果你服务器被入侵了，该怎么做才能让自己第一时间知晓？</p>
+<p>答案很多，其中一个方法是ssh登陆后发送报警信息给相关人员。</p>
+<p>ssh远程登陆自身是可以设置提示消息的，比如sshd_config的Banner，不过本文描述另外方法，通过/etc/profile设置。</p>]]></description></item><item><title>百度站长平台主动推送(实时)链接接口示例</title><link>https://blog.saintic.com/blog/87.html</link><pubDate>Thu, 27 Oct 2016 00:00:00 +0000</pubDate><author><name>Hiroshi.tao</name></author><guid>https://blog.saintic.com/blog/87.html</guid><description>&lt;p>我们有了自己的网站后，基本上都想办法向搜索引擎推送自己的URL。&lt;/p>
+&lt;p>1、Google Search Console是谷歌的搜索管理系统，添加自己的站点后google bot会主动爬你的站。&lt;/p></description></item></channel></rss>

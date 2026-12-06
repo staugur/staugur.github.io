@@ -1,1 +1,42 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>LVM on 一念博客</title><link>https://blog.saintic.com/tags/lvm.html</link><description>Recent content in LVM on 一念博客</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><lastBuildDate>Mon, 16 Aug 2021 14:23:13 +0800</lastBuildDate><atom:link href="https://blog.saintic.com/tags/lvm/index.xml" rel="self" type="application/rss+xml"/><item><title>磁盘与LVM简介</title><link>https://blog.saintic.com/note/disk.html</link><pubDate>Mon, 16 Aug 2021 14:23:13 +0800</pubDate><guid>https://blog.saintic.com/note/disk.html</guid><description>磁盘基本概述 磁盘分类 固态硬盘 机械硬盘 服务器硬盘 固态硬盘的优缺点 优点： 读写速度快 防震抗摔性强 低功耗 无躁音 体积小，携带方便 缺点： 容量比机械硬盘小</description></item></channel></rss>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title>LVM - 标签 - 一念博客</title><link>https://blog.saintic.com/tags/lvm.html</link><description>LVM - 标签 - 一念博客</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>me@tcw.im (Hiroshi.tao)</managingEditor><webMaster>me@tcw.im (Hiroshi.tao)</webMaster><lastBuildDate>Mon, 16 Aug 2021 14:23:13 +0800</lastBuildDate><atom:link href="https://blog.saintic.com/tags/lvm.html" rel="self" type="application/rss+xml"/><item><title>磁盘与LVM简介</title><link>https://blog.saintic.com/note/disk.html</link><pubDate>Mon, 16 Aug 2021 14:23:13 +0800</pubDate><author><name>Hiroshi.tao</name></author><guid>https://blog.saintic.com/note/disk.html</guid><description><![CDATA[<h1 id="磁盘基本概述" class="headerLink">
+    <a href="#%e7%a3%81%e7%9b%98%e5%9f%ba%e6%9c%ac%e6%a6%82%e8%bf%b0" class="header-mark"></a>磁盘基本概述</h1><h2 id="磁盘分类" class="headerLink">
+    <a href="#%e7%a3%81%e7%9b%98%e5%88%86%e7%b1%bb" class="header-mark"></a>磁盘分类</h2><ul>
+<li>固态硬盘</li>
+<li>机械硬盘</li>
+<li>服务器硬盘</li>
+</ul>
+<h2 id="固态硬盘的优缺点" class="headerLink">
+    <a href="#%e5%9b%ba%e6%80%81%e7%a1%ac%e7%9b%98%e7%9a%84%e4%bc%98%e7%bc%ba%e7%82%b9" class="header-mark"></a>固态硬盘的优缺点</h2><ul>
+<li>
+<p>优点：</p>
+<ul>
+<li>读写速度快</li>
+<li>防震抗摔性强</li>
+<li>低功耗</li>
+<li>无躁音</li>
+<li>体积小，携带方便</li>
+</ul>
+</li>
+<li>
+<p>缺点：</p>
+<ul>
+<li>容量比机械硬盘小</li>
+<li>寿命比机械硬盘短</li>
+<li>制造成本高所以价格比机械硬盘高</li>
+</ul>
+</li>
+</ul>
+<span class="spoiler">
+【附录】固态硬盘的总线，协议和接口：
+
+从理论上来说，一款固态硬盘选择M.2接口，走PCIe总线，用NVMe协议，性能发挥是最好的。
+欲知详情，请参考: https://ssdzg.com/243.html
+</span>
+
+<h2 id="linux磁盘命名方式" class="headerLink">
+    <a href="#linux%e7%a3%81%e7%9b%98%e5%91%bd%e5%90%8d%e6%96%b9%e5%bc%8f" class="header-mark"></a>Linux磁盘命名方式</h2><ul>
+<li>传统IDE接口硬盘：/dev/hd[a-z]</li>
+<li>SCISI接口硬盘：/dev/sd[a-z]</li>
+<li>虚拟化硬盘：/dev/vd[a-z]</li>
+</ul>
+<p>系统中分区由数字编号表示, 1-4留给主分区使用和扩展分区, 逻辑分区从5开始</p>]]></description></item></channel></rss>

@@ -1,1 +1,11 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>转载 on 一念博客</title><link>https://blog.saintic.com/categories/%E8%BD%AC%E8%BD%BD.html</link><description>Recent content in 转载 on 一念博客</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><lastBuildDate>Thu, 07 Dec 2023 12:30:00 +0800</lastBuildDate><atom:link href="https://blog.saintic.com/categories/%E8%BD%AC%E8%BD%BD/index.xml" rel="self" type="application/rss+xml"/><item><title>从本文中提取所有json字符串，返回字典组成的列表</title><link>https://blog.saintic.com/blog/318.html</link><pubDate>Thu, 07 Dec 2023 12:30:00 +0800</pubDate><guid>https://blog.saintic.com/blog/318.html</guid><description>本文转载自 jxzdsw - 从本文中提取所有json字符串，返回字典组成的列表 有些命令行可以返回json格式的输出，比如openstack的cli命令、i</description></item></channel></rss>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title>转载 - 分类 - 一念博客</title><link>https://blog.saintic.com/categories/%E8%BD%AC%E8%BD%BD.html</link><description>转载 - 分类 - 一念博客</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>me@tcw.im (Hiroshi.tao)</managingEditor><webMaster>me@tcw.im (Hiroshi.tao)</webMaster><lastBuildDate>Thu, 07 Dec 2023 12:30:00 +0800</lastBuildDate><atom:link href="https://blog.saintic.com/categories/%E8%BD%AC%E8%BD%BD.html" rel="self" type="application/rss+xml"/><item><title>从本文中提取所有json字符串，返回字典组成的列表</title><link>https://blog.saintic.com/blog/318.html</link><pubDate>Thu, 07 Dec 2023 12:30:00 +0800</pubDate><author><name>Hiroshi.tao</name></author><guid>https://blog.saintic.com/blog/318.html</guid><description><![CDATA[<blockquote>
+  <p>本文转载自 <a href="https://blog.csdn.net/jxzdsw/article/details/121753502" target="_blank" rel="noopener noreferrer">jxzdsw - 从本文中提取所有json字符串，返回字典组成的列表</a></p>
+
+</blockquote><p>有些命令行可以返回json格式的输出，比如openstack的cli命令、iperf3，我们可以去除输出中前后和中间多余的内容，
+提取出json字符串，转换成字典，方便后续操作其中的内容。
+实现下面的函数完成这项工作。
+不论命令是执行在物理服务器、虚拟机服务器、网络设备上，也不论是在ssh/telnet vty上执行，
+还是console或者本地shell上执行，也不论是一条命令的输出，还是一组命令的输出，
+只要输出中有json字符串，就可以将输出传入下面的函数中，得到字典。
+这里所说的json字符串之外的多余的内容，可能是设备的prompt、输入的（其它）命令以及它们的输出。
+其实，这个函数本身不在意输入的text是如何得来的，分析cli的输出只是一种使用场景。</p>]]></description></item></channel></rss>

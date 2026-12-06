@@ -1,1 +1,23 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Inception on 一念博客</title><link>https://blog.saintic.com/tags/inception.html</link><description>Recent content in Inception on 一念博客</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><lastBuildDate>Thu, 09 Aug 2018 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.saintic.com/tags/inception/index.xml" rel="self" type="application/rss+xml"/><item><title>开源项目之IncetOps</title><link>https://blog.saintic.com/blog/261.html</link><pubDate>Thu, 09 Aug 2018 00:00:00 +0000</pubDate><guid>https://blog.saintic.com/blog/261.html</guid><description>IncetOps 基于Inception，一个审计、执行、回滚、统计sql的开源系统 代码仓库：IncetOps GitHub 详细文档：http://docs.saint</description></item><item><title>Inception部署</title><link>https://blog.saintic.com/blog/259.html</link><pubDate>Thu, 19 Jul 2018 00:00:00 +0000</pubDate><guid>https://blog.saintic.com/blog/259.html</guid><description>Inception是集审核、执行、回滚于一体的一个SQL自动化运维系统，基于MySQL代码修改，官方文档地址：https://mysql-i</description></item></channel></rss>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title>Inception - 标签 - 一念博客</title><link>https://blog.saintic.com/tags/inception.html</link><description>Inception - 标签 - 一念博客</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>me@tcw.im (Hiroshi.tao)</managingEditor><webMaster>me@tcw.im (Hiroshi.tao)</webMaster><lastBuildDate>Thu, 09 Aug 2018 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.saintic.com/tags/inception.html" rel="self" type="application/rss+xml"/><item><title>开源项目之IncetOps</title><link>https://blog.saintic.com/blog/261.html</link><pubDate>Thu, 09 Aug 2018 00:00:00 +0000</pubDate><author><name>Hiroshi.tao</name></author><guid>https://blog.saintic.com/blog/261.html</guid><description><![CDATA[<h1 id="incetops" class="headerLink">
+    <a href="#incetops" class="header-mark"></a>IncetOps</h1><p>基于Inception，一个审计、执行、回滚、统计sql的开源系统</p>
+<h5 id="代码仓库incetops-github" class="headerLink">
+    <a href="#%e4%bb%a3%e7%a0%81%e4%bb%93%e5%ba%93incetops-github" class="header-mark"></a><strong>代码仓库：</strong><a href="https://github.com/staugur/IncetOps" title="IncetOps GitHub" target="_blank" rel="noopener noreferrer">IncetOps GitHub</a></h5><h4 id="详细文档" class="headerLink">
+    <a href="#%e8%af%a6%e7%bb%86%e6%96%87%e6%a1%a3" class="header-mark"></a><strong>详细文档：</strong><a href="http://docs.saintic.com/incetops/install.html" target="_blank" rel="noopener noreferrer">http://docs.saintic.com/incetops/install.html</a></h4><p>以下是概述：</p>
+<h4 id="环境" class="headerLink">
+    <a href="#%e7%8e%af%e5%a2%83" class="header-mark"></a>环境</h4><blockquote>
+  <ol>
+<li>Python Version: 2.7</li>
+<li>框架: Flask</li>
+<li>依赖包: requirements.txt</li>
+<li>依赖服务: MySQL + Redis + Passport
+    
+    \(认证\)</li>
+<li>关于Inception的部署，请参考<a href="https://blog.saintic.com/blog/259.html" title="Inception部署" target="_blank" rel="noopener noreferrer">Inception部署</a></li>
+<li>关于passport的部署，请参考<a href="https://blog.saintic.com/blog/134.html" target="_blank" rel="noopener noreferrer">https://blog.saintic.com/blog/134.html</a></li>
+</ol>
+
+</blockquote><h4 id="演示" class="headerLink">
+    <a href="#%e6%bc%94%e7%a4%ba" class="header-mark"></a>演示</h4><p>演示站任务无法执行，可添加Inception和DB，DB密码加密保存，不会泄露，当然仅测试！ <a href="http://incetops.demo.saintic.com" title="IncetOps Demo" target="_blank" rel="noopener noreferrer">IncetOps Demo</a></p>]]></description></item><item><title>Inception部署</title><link>https://blog.saintic.com/blog/259.html</link><pubDate>Thu, 19 Jul 2018 00:00:00 +0000</pubDate><author><name>Hiroshi.tao</name></author><guid>https://blog.saintic.com/blog/259.html</guid><description><![CDATA[<p>Inception是集审核、执行、回滚于一体的一个SQL自动化运维系统，基于MySQL代码修改，官方文档地址：<a href="https://mysql-inception.github.io/inception-document/" target="_blank" rel="noopener noreferrer">https://mysql-inception.github.io/inception-document/</a></p>
+<h2 id="一inception部署篇" class="headerLink">
+    <a href="#%e4%b8%80inception%e9%83%a8%e7%bd%b2%e7%af%87" class="header-mark"></a>一、Inception部署篇</h2><p>官方部署说明：<a href="https://mysql-inception.github.io/inception-document/install/" target="_blank" rel="noopener noreferrer">https://mysql-inception.github.io/inception-document/install/</a></p>
+<p>我的环境：centos7.4</p>]]></description></item></channel></rss>

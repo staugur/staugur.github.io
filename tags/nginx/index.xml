@@ -1,1 +1,267 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>nginx on 一念博客</title><link>https://blog.saintic.com/tags/nginx.html</link><description>Recent content in nginx on 一念博客</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><lastBuildDate>Thu, 28 Feb 2019 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.saintic.com/tags/nginx/index.xml" rel="self" type="application/rss+xml"/><item><title>记录开启TLSv1.3</title><link>https://blog.saintic.com/blog/267.html</link><pubDate>Thu, 28 Feb 2019 00:00:00 +0000</pubDate><guid>https://blog.saintic.com/blog/267.html</guid><description>本站早先启用了HTTPS+HTTP2，现在也支持TLSv1.3，更多了解TLSv1.3，可以查看WIKI。 这篇文章仅记录过程。 环境： CentOS7.4 存在y</description></item><item><title>记录nginx启用http2后不生效的问题</title><link>https://blog.saintic.com/blog/245.html</link><pubDate>Fri, 29 Dec 2017 00:00:00 +0000</pubDate><guid>https://blog.saintic.com/blog/245.html</guid><description>本站启用https并针对性优化后，速度跟http相比仍不占优势，所以一并开启http2.0，nginx官网文档表明1.9.5及之后版本支持H</description></item><item><title>Nginx日志切割脚本</title><link>https://blog.saintic.com/blog/97.html</link><pubDate>Thu, 27 Oct 2016 00:00:00 +0000</pubDate><guid>https://blog.saintic.com/blog/97.html</guid><description>适用于以*.access.log开头的访问日志。 #!/bin/bash #This script run at 00:00. logs_path=&amp;#34;/data/app/nginx/logs&amp;#34; #切分后log存放的目录 bak_path=&amp;#34;/data/logs&amp;#34; yesterday=$(date -d &amp;#34;yesterday&amp;#34; +&amp;#34;%Y%m%d&amp;#34;) nginx_pid=$(cat ${logs_path}/nginx.pid) host=$(ls -l ${logs_path}/*.access.log | awk -F &amp;#34; &amp;#34; &amp;#39;{print $9}&amp;#39; | awk -F &amp;#34;.access&amp;#34; &amp;#39;{print $1}&amp;#39; | awk -F &amp;#34;$logs_path/&amp;#34;</description></item><item><title>Update nginx version</title><link>https://blog.saintic.com/blog/89.html</link><pubDate>Thu, 27 Oct 2016 00:00:00 +0000</pubDate><guid>https://blog.saintic.com/blog/89.html</guid><description>#!/bin/bash v=1.8.0 nginx=/usr/local/nginx pid=${nginx}/logs/nginx.pid pidbin=${nginx}/logs/nginx.pid.oldbin exec=`which nginx` [ &amp;#34;$?&amp;#34; = &amp;#34;0&amp;#34; ] || exit 1 $exec -V &amp;amp;&amp;gt; /tmp/nginx_V args=$(awk -F &amp;#34;configure arguments:&amp;#34; &amp;#39;{print $2}&amp;#39; /tmp/nginx_V | grep -v &amp;#34;^$&amp;#34;) echo &amp;#39;If your nginx has third party modules, that is, use the &amp;#34;--add-module&amp;#34; parameter, move the module directory to the same location as the current nginx build!&amp;#39; read -p &amp;#34;Continue yes?(y/n)&amp;#34; NEXT [ &amp;#34;$NEXT&amp;#34; = &amp;#34;n&amp;#34; ] &amp;amp;&amp;amp; exit 1</description></item><item><title>统计Nginx访问日志中的IP</title><link>https://blog.saintic.com/blog/94.html</link><pubDate>Thu, 27 Oct 2016 00:00:00 +0000</pubDate><guid>https://blog.saintic.com/blog/94.html</guid><description>1、统计nginx访问日志中访问量最大的IP，默认输出前十位，如果你要更改，请修改函数json后common中head为head -n 具体数量。</description></item></channel></rss>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title>Nginx - 标签 - 一念博客</title><link>https://blog.saintic.com/tags/nginx.html</link><description>Nginx - 标签 - 一念博客</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>me@tcw.im (Hiroshi.tao)</managingEditor><webMaster>me@tcw.im (Hiroshi.tao)</webMaster><lastBuildDate>Thu, 28 Feb 2019 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.saintic.com/tags/nginx.html" rel="self" type="application/rss+xml"/><item><title>记录开启TLSv1.3</title><link>https://blog.saintic.com/blog/267.html</link><pubDate>Thu, 28 Feb 2019 00:00:00 +0000</pubDate><author><name>Hiroshi.tao</name></author><guid>https://blog.saintic.com/blog/267.html</guid><description><![CDATA[<p>本站早先启用了HTTPS+HTTP2，现在也支持TLSv1.3，更多了解TLSv1.3，可以查看<a href="https://wiki.openssl.org/index.php/TLS1.3" target="_blank" rel="noopener noreferrer">WIKI</a>。</p>
+<p>这篇文章仅记录过程。</p>
+<p><strong>环境：</strong></p>
+<ol>
+<li>
+<p>CentOS7.4</p>
+</li>
+<li>
+<p>存在yum安装的nginx，版本是1.14；系统的openssl版本是1.0.2k（这俩是之前启用H2时升级的）</p>
+</li>
+</ol>]]></description></item><item><title>记录nginx启用http2后不生效的问题</title><link>https://blog.saintic.com/blog/245.html</link><pubDate>Fri, 29 Dec 2017 00:00:00 +0000</pubDate><author><name>Hiroshi.tao</name></author><guid>https://blog.saintic.com/blog/245.html</guid><description><![CDATA[<pre><code>本站启用https并针对性优化后，速度跟http相比仍不占优势，所以一并开启http2.0，nginx官网文档表明1.9.5及之后版本支持HTTP/2\(简称h2\)以取代spdy，使用nginx \-V可以查看ngx\_http\_v2\_module，不再有ngx\_http\_spdy\_module。
+
+另外启用h2要求openssl版本不小于1.0.2，参见官方文档：&lt;http://nginx.org/en/docs/http/ngx_http_v2_module.html&gt;
+
+检测是否支持h2的在线网站：[myssl http2检测](https://myssl.com/http2_check.html)
+
+检测是否支持h2的chrome插件：[HTTP/2 and SPDY indicator](https://chrome.google.com/webstore/detail/mpbpobfflnpcgagjijhmgnchggcjblin)
+</code></pre>
+<p>#### 某个机器A</p>]]></description></item><item><title>Nginx日志切割脚本</title><link>https://blog.saintic.com/blog/97.html</link><pubDate>Thu, 27 Oct 2016 00:00:00 +0000</pubDate><author><name>Hiroshi.tao</name></author><guid>https://blog.saintic.com/blog/97.html</guid><description><![CDATA[<p>适用于以*.access.log开头的访问日志。</p>
+<div class="code-block highlight is-open show-line-numbers  tw:group tw:my-2">
+  <div class="
+    
+    tw:flex 
+    tw:flex-row
+    tw:flex-1 
+    tw:justify-between 
+    tw:w-full tw:bg-bgColor-secondary
+    ">      
+    <button 
+      class="
+        code-block-button
+        tw:mx-2 
+        tw:flex
+        tw:flex-row
+        tw:flex-1"
+      aria-hidden="true">
+          <span class="tw:group-[.is-open]:rotate-90 tw:transition-[transform] tw:duration-500 tw:ease-in-out tw:print:hidden! tw:w-min tw:h-min tw:my-1 tw:mx-1"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"/></svg></span>
+          <span class="tw:select-none tw:my-1! tw:block">bash</span>
+      </button>
+
+   <div class="tw:flex">
+      <button 
+        class="
+          line-number-button
+          tw:mx-2 
+          tw:hidden 
+          tw:group-[.is-open]:block 
+          tw:group-[.show-line-numbers]:text-fgColor-link 
+          tw:print:hidden!" 
+        title="Toggle line numbers"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M61.77 401l17.5-20.15a19.92 19.92 0 0 0 5.07-14.19v-3.31C84.34 356 80.5 352 73 352H16a8 8 0 0 0-8 8v16a8 8 0 0 0 8 8h22.83a157.41 157.41 0 0 0-11 12.31l-5.61 7c-4 5.07-5.25 10.13-2.8 14.88l1.05 1.93c3 5.76 6.29 7.88 12.25 7.88h4.73c10.33 0 15.94 2.44 15.94 9.09 0 4.72-4.2 8.22-14.36 8.22a41.54 41.54 0 0 1-15.47-3.12c-6.49-3.88-11.74-3.5-15.6 3.12l-5.59 9.31c-3.72 6.13-3.19 11.72 2.63 15.94 7.71 4.69 20.38 9.44 37 9.44 34.16 0 48.5-22.75 48.5-44.12-.03-14.38-9.12-29.76-28.73-34.88zM496 224H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16zm0-160H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16zm0 320H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16zM16 160h64a8 8 0 0 0 8-8v-16a8 8 0 0 0-8-8H64V40a8 8 0 0 0-8-8H32a8 8 0 0 0-7.14 4.42l-8 16A8 8 0 0 0 24 64h8v64H16a8 8 0 0 0-8 8v16a8 8 0 0 0 8 8zm-3.91 160H80a8 8 0 0 0 8-8v-16a8 8 0 0 0-8-8H41.32c3.29-10.29 48.34-18.68 48.34-56.44 0-29.06-25-39.56-44.47-39.56-21.36 0-33.8 10-40.46 18.75-4.37 5.59-3 10.84 2.8 15.37l8.58 6.88c5.61 4.56 11 2.47 16.12-2.44a13.44 13.44 0 0 1 9.46-3.84c3.33 0 9.28 1.56 9.28 8.75C51 248.19 0 257.31 0 304.59v4C0 316 5.08 320 12.09 320z"/></svg></button>
+
+      <button 
+        class="
+          wrap-code-button
+          tw:select-none 
+          tw:mx-2 
+          tw:hidden 
+          tw:group-[.is-open]:block 
+          tw:group-[.is-wrap]:text-fgColor-link 
+          tw:print:hidden!" 
+        title="Toggle code wrap"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M16 132h416c8.837 0 16-7.163 16-16V76c0-8.837-7.163-16-16-16H16C7.163 60 0 67.163 0 76v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16z"/></svg></button>
+      
+      <button 
+        class="
+          copy-code-button
+          tw:select-none
+          tw:mx-2 
+          tw:hidden
+          tw:group-[.is-open]:block
+          tw:hover:text-fgColor-link 
+          tw:print:hidden!"
+        title="Copy code">
+          <span class="copy-icon tw:block"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M433.941 65.941l-51.882-51.882A48 48 0 0 0 348.118 0H176c-26.51 0-48 21.49-48 48v48H48c-26.51 0-48 21.49-48 48v320c0 26.51 21.49 48 48 48h224c26.51 0 48-21.49 48-48v-48h80c26.51 0 48-21.49 48-48V99.882a48 48 0 0 0-14.059-33.941zM266 464H54a6 6 0 0 1-6-6V150a6 6 0 0 1 6-6h74v224c0 26.51 21.49 48 48 48h96v42a6 6 0 0 1-6 6zm128-96H182a6 6 0 0 1-6-6V54a6 6 0 0 1 6-6h106v88c0 13.255 10.745 24 24 24h88v202a6 6 0 0 1-6 6zm6-256h-64V48h9.632c1.591 0 3.117.632 4.243 1.757l48.368 48.368a6 6 0 0 1 1.757 4.243V112z"/></svg></span>
+          <span class="check-icon tw:hidden"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"/></svg></span>
+      </button>
+        
+      <button 
+        class="
+          tw:select-none 
+          tw:mx-2 
+          tw:block 
+          tw:group-[.is-open]:hidden 
+          tw:print:hidden!" 
+        disabled
+        aria-hidden="true"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M328 256c0 39.8-32.2 72-72 72s-72-32.2-72-72 32.2-72 72-72 72 32.2 72 72zm104-72c-39.8 0-72 32.2-72 72s32.2 72 72 72 72-32.2 72-72-32.2-72-72-72zm-352 0c-39.8 0-72 32.2-72 72s32.2 72 72 72 72-32.2 72-72-32.2-72-72-72z"/></svg></button>
+    </div>
+  </div>
+  <pre style="counter-reset: codeblock;" class="tw:block tw:m-0 tw:p-0"><code 
+    id="codeblock-id-1" 
+    class="
+      chroma 
+      tw:block! 
+      tw:p-0
+      tw:m-0
+      tw:transition-[max-height] 
+      tw:duration-500 
+      tw:ease-in-out 
+      tw:group-[.is-closed]:max-h-0! 
+      tw:group-[.is-wrap]:text-wrap
+      tw:overflow-y-hidden
+      tw:overflow-x-auto
+      tw:scrollbar-thin
+      "><span class="line"><span class="cl"><span class="cp">#!/bin/bash
+</span></span></span><span class="line"><span class="cl"><span class="c1">#This script run at 00:00.</span>
+</span></span><span class="line"><span class="cl"><span class="nv">logs_path</span><span class="o">=</span><span class="s2">&#34;/data/app/nginx/logs&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="c1">#切分后log存放的目录</span>
+</span></span><span class="line"><span class="cl"><span class="nv">bak_path</span><span class="o">=</span><span class="s2">&#34;/data/logs&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nv">yesterday</span><span class="o">=</span><span class="k">$(</span>date -d <span class="s2">&#34;yesterday&#34;</span> +<span class="s2">&#34;%Y%m%d&#34;</span><span class="k">)</span>
+</span></span><span class="line"><span class="cl"><span class="nv">nginx_pid</span><span class="o">=</span><span class="k">$(</span>cat <span class="si">${</span><span class="nv">logs_path</span><span class="si">}</span>/nginx.pid<span class="k">)</span>
+</span></span><span class="line"><span class="cl"><span class="nv">host</span><span class="o">=</span><span class="k">$(</span>ls -l <span class="si">${</span><span class="nv">logs_path</span><span class="si">}</span>/*.access.log <span class="p">|</span> awk -F <span class="s2">&#34; &#34;</span> <span class="s1">&#39;{print $9}&#39;</span> <span class="p">|</span> awk -F <span class="s2">&#34;.access&#34;</span> <span class="s1">&#39;{print $1}&#39;</span> <span class="p">|</span> awk -F <span class="s2">&#34;</span><span class="nv">$logs_path</span><span class="s2">/&#34;</span> <span class="s1">&#39;{print $2}&#39;</span><span class="k">)</span>
+</span></span><span class="line"><span class="cl"><span class="k">for</span> i in <span class="nv">$host</span>
+</span></span><span class="line"><span class="cl"><span class="k">do</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">program</span><span class="o">=</span><span class="si">${</span><span class="nv">bak_path</span><span class="si">}</span>/<span class="nv">$i</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">bakfile</span><span class="o">=</span><span class="si">${</span><span class="nv">program</span><span class="si">}</span>/<span class="si">${</span><span class="nv">yesterday</span><span class="si">}</span>.tgz
+</span></span><span class="line"><span class="cl">  <span class="o">[</span> -d <span class="nv">$program</span> <span class="o">]</span> <span class="o">||</span> mkdir -p <span class="nv">$program</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="o">[</span> -f <span class="nv">$bakfile</span> <span class="o">]</span><span class="p">;</span><span class="k">then</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">echo</span> <span class="s2">&#34;已存在备份文件&#34;</span><span class="p">;</span><span class="nb">exit</span> <span class="m">1</span>
+</span></span><span class="line"><span class="cl">  <span class="k">else</span>
+</span></span><span class="line"><span class="cl">    mv <span class="si">${</span><span class="nv">logs_path</span><span class="si">}</span>/<span class="si">${</span><span class="nv">i</span><span class="si">}</span>.access.log <span class="nv">$program</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">cd</span> <span class="nv">$program</span> <span class="p">;</span> tar zcf <span class="nv">$bakfile</span> <span class="si">${</span><span class="nv">i</span><span class="si">}</span>.access.log --remove
+</span></span><span class="line"><span class="cl">  <span class="k">fi</span>
+</span></span><span class="line"><span class="cl"><span class="k">done</span>
+</span></span><span class="line"><span class="cl"><span class="o">[</span> -d <span class="si">${</span><span class="nv">bak_path</span><span class="si">}</span>/all <span class="o">]</span> <span class="o">||</span> mkdir -p <span class="si">${</span><span class="nv">bak_path</span><span class="si">}</span>/all
+</span></span><span class="line"><span class="cl"><span class="nb">cd</span> <span class="si">${</span><span class="nv">bak_path</span><span class="si">}</span>/all
+</span></span><span class="line"><span class="cl">mv <span class="si">${</span><span class="nv">logs_path</span><span class="si">}</span>/access.log . <span class="o">&amp;&amp;</span> tar zcf <span class="si">${</span><span class="nv">yesterday</span><span class="si">}</span>.access.tgz access.log --remove
+</span></span><span class="line"><span class="cl">mv <span class="si">${</span><span class="nv">logs_path</span><span class="si">}</span>/error.log . <span class="o">&amp;&amp;</span> tar zcf <span class="si">${</span><span class="nv">yesterday</span><span class="si">}</span>.error.tar.gz error.log --remove
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">#向nginx主进程发信号重新打开日志</span>
+</span></span><span class="line"><span class="cl"><span class="nb">kill</span> -USR1 <span class="nv">$nginx_pid</span></span></span></code></pre>
+</div>
+<br>
+<center>  ·End·  </center>]]></description></item><item><title>Update nginx version</title><link>https://blog.saintic.com/blog/89.html</link><pubDate>Thu, 27 Oct 2016 00:00:00 +0000</pubDate><author><name>Hiroshi.tao</name></author><guid>https://blog.saintic.com/blog/89.html</guid><description><![CDATA[<div class="code-block highlight is-open show-line-numbers  tw:group tw:my-2">
+  <div class="
+    
+    tw:flex 
+    tw:flex-row
+    tw:flex-1 
+    tw:justify-between 
+    tw:w-full tw:bg-bgColor-secondary
+    ">      
+    <button 
+      class="
+        code-block-button
+        tw:mx-2 
+        tw:flex
+        tw:flex-row
+        tw:flex-1"
+      aria-hidden="true">
+          <span class="tw:group-[.is-open]:rotate-90 tw:transition-[transform] tw:duration-500 tw:ease-in-out tw:print:hidden! tw:w-min tw:h-min tw:my-1 tw:mx-1"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"/></svg></span>
+          <span class="tw:select-none tw:my-1! tw:block">bash</span>
+      </button>
+
+   <div class="tw:flex">
+      <button 
+        class="
+          line-number-button
+          tw:mx-2 
+          tw:hidden 
+          tw:group-[.is-open]:block 
+          tw:group-[.show-line-numbers]:text-fgColor-link 
+          tw:print:hidden!" 
+        title="Toggle line numbers"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M61.77 401l17.5-20.15a19.92 19.92 0 0 0 5.07-14.19v-3.31C84.34 356 80.5 352 73 352H16a8 8 0 0 0-8 8v16a8 8 0 0 0 8 8h22.83a157.41 157.41 0 0 0-11 12.31l-5.61 7c-4 5.07-5.25 10.13-2.8 14.88l1.05 1.93c3 5.76 6.29 7.88 12.25 7.88h4.73c10.33 0 15.94 2.44 15.94 9.09 0 4.72-4.2 8.22-14.36 8.22a41.54 41.54 0 0 1-15.47-3.12c-6.49-3.88-11.74-3.5-15.6 3.12l-5.59 9.31c-3.72 6.13-3.19 11.72 2.63 15.94 7.71 4.69 20.38 9.44 37 9.44 34.16 0 48.5-22.75 48.5-44.12-.03-14.38-9.12-29.76-28.73-34.88zM496 224H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16zm0-160H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16zm0 320H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16zM16 160h64a8 8 0 0 0 8-8v-16a8 8 0 0 0-8-8H64V40a8 8 0 0 0-8-8H32a8 8 0 0 0-7.14 4.42l-8 16A8 8 0 0 0 24 64h8v64H16a8 8 0 0 0-8 8v16a8 8 0 0 0 8 8zm-3.91 160H80a8 8 0 0 0 8-8v-16a8 8 0 0 0-8-8H41.32c3.29-10.29 48.34-18.68 48.34-56.44 0-29.06-25-39.56-44.47-39.56-21.36 0-33.8 10-40.46 18.75-4.37 5.59-3 10.84 2.8 15.37l8.58 6.88c5.61 4.56 11 2.47 16.12-2.44a13.44 13.44 0 0 1 9.46-3.84c3.33 0 9.28 1.56 9.28 8.75C51 248.19 0 257.31 0 304.59v4C0 316 5.08 320 12.09 320z"/></svg></button>
+
+      <button 
+        class="
+          wrap-code-button
+          tw:select-none 
+          tw:mx-2 
+          tw:hidden 
+          tw:group-[.is-open]:block 
+          tw:group-[.is-wrap]:text-fgColor-link 
+          tw:print:hidden!" 
+        title="Toggle code wrap"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M16 132h416c8.837 0 16-7.163 16-16V76c0-8.837-7.163-16-16-16H16C7.163 60 0 67.163 0 76v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16z"/></svg></button>
+      
+      <button 
+        class="
+          copy-code-button
+          tw:select-none
+          tw:mx-2 
+          tw:hidden
+          tw:group-[.is-open]:block
+          tw:hover:text-fgColor-link 
+          tw:print:hidden!"
+        title="Copy code">
+          <span class="copy-icon tw:block"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M433.941 65.941l-51.882-51.882A48 48 0 0 0 348.118 0H176c-26.51 0-48 21.49-48 48v48H48c-26.51 0-48 21.49-48 48v320c0 26.51 21.49 48 48 48h224c26.51 0 48-21.49 48-48v-48h80c26.51 0 48-21.49 48-48V99.882a48 48 0 0 0-14.059-33.941zM266 464H54a6 6 0 0 1-6-6V150a6 6 0 0 1 6-6h74v224c0 26.51 21.49 48 48 48h96v42a6 6 0 0 1-6 6zm128-96H182a6 6 0 0 1-6-6V54a6 6 0 0 1 6-6h106v88c0 13.255 10.745 24 24 24h88v202a6 6 0 0 1-6 6zm6-256h-64V48h9.632c1.591 0 3.117.632 4.243 1.757l48.368 48.368a6 6 0 0 1 1.757 4.243V112z"/></svg></span>
+          <span class="check-icon tw:hidden"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"/></svg></span>
+      </button>
+        
+      <button 
+        class="
+          tw:select-none 
+          tw:mx-2 
+          tw:block 
+          tw:group-[.is-open]:hidden 
+          tw:print:hidden!" 
+        disabled
+        aria-hidden="true"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M328 256c0 39.8-32.2 72-72 72s-72-32.2-72-72 32.2-72 72-72 72 32.2 72 72zm104-72c-39.8 0-72 32.2-72 72s32.2 72 72 72 72-32.2 72-72-32.2-72-72-72zm-352 0c-39.8 0-72 32.2-72 72s32.2 72 72 72 72-32.2 72-72-32.2-72-72-72z"/></svg></button>
+    </div>
+  </div>
+  <pre style="counter-reset: codeblock;" class="tw:block tw:m-0 tw:p-0"><code 
+    id="codeblock-id-1" 
+    class="
+      chroma 
+      tw:block! 
+      tw:p-0
+      tw:m-0
+      tw:transition-[max-height] 
+      tw:duration-500 
+      tw:ease-in-out 
+      tw:group-[.is-closed]:max-h-0! 
+      tw:group-[.is-wrap]:text-wrap
+      tw:overflow-y-hidden
+      tw:overflow-x-auto
+      tw:scrollbar-thin
+      "><span class="line"><span class="cl"><span class="cp">#!/bin/bash
+</span></span></span><span class="line"><span class="cl"><span class="nv">v</span><span class="o">=</span>1.8.0
+</span></span><span class="line"><span class="cl"><span class="nv">nginx</span><span class="o">=</span>/usr/local/nginx
+</span></span><span class="line"><span class="cl"><span class="nv">pid</span><span class="o">=</span><span class="si">${</span><span class="nv">nginx</span><span class="si">}</span>/logs/nginx.pid
+</span></span><span class="line"><span class="cl"><span class="nv">pidbin</span><span class="o">=</span><span class="si">${</span><span class="nv">nginx</span><span class="si">}</span>/logs/nginx.pid.oldbin
+</span></span><span class="line"><span class="cl"><span class="nv">exec</span><span class="o">=</span><span class="sb">`</span>which nginx<span class="sb">`</span>
+</span></span><span class="line"><span class="cl"><span class="o">[</span> <span class="s2">&#34;</span><span class="nv">$?</span><span class="s2">&#34;</span> <span class="o">=</span> <span class="s2">&#34;0&#34;</span> <span class="o">]</span> <span class="o">||</span> <span class="nb">exit</span> <span class="m">1</span>
+</span></span><span class="line"><span class="cl"><span class="nv">$exec</span> -V <span class="p">&amp;</span>&gt; /tmp/nginx_V
+</span></span><span class="line"><span class="cl"><span class="nv">args</span><span class="o">=</span><span class="k">$(</span>awk -F <span class="s2">&#34;configure arguments:&#34;</span> <span class="s1">&#39;{print $2}&#39;</span> /tmp/nginx_V <span class="p">|</span> grep -v <span class="s2">&#34;^</span>$<span class="s2">&#34;</span><span class="k">)</span>
+</span></span><span class="line"><span class="cl"><span class="nb">echo</span> <span class="s1">&#39;If your nginx has third party modules, that is, use the &#34;--add-module&#34; parameter, move the module directory to the same location as the current nginx build!&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">read</span> -p <span class="s2">&#34;Continue yes?(y/n)&#34;</span> NEXT
+</span></span><span class="line"><span class="cl"><span class="o">[</span> <span class="s2">&#34;</span><span class="nv">$NEXT</span><span class="s2">&#34;</span> <span class="o">=</span> <span class="s2">&#34;n&#34;</span> <span class="o">]</span> <span class="o">&amp;&amp;</span> <span class="nb">exit</span> <span class="m">1</span> <span class="o">||</span> <span class="nb">echo</span> Continue Yes!
+</span></span><span class="line"><span class="cl">wget -c http://nginx.org/download/nginx-<span class="nv">$v</span>.tar.gz
+</span></span><span class="line"><span class="cl"><span class="o">[</span> -f nginx-<span class="nv">$v</span>.tar.gz <span class="o">]</span> <span class="o">||</span> <span class="nb">exit</span> <span class="m">1</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="s2">&#34;No version.&#34;</span>
+</span></span><span class="line"><span class="cl">tar zxf nginx-<span class="nv">$v</span>.tar.gz
+</span></span><span class="line"><span class="cl"><span class="nb">cd</span> nginx-<span class="nv">$v</span>
+</span></span><span class="line"><span class="cl">./configure <span class="nv">$args</span>
+</span></span><span class="line"><span class="cl">make
+</span></span><span class="line"><span class="cl">mv <span class="nv">$exec</span> /tmp
+</span></span><span class="line"><span class="cl">cp objs/nginx <span class="nv">$exec</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">kill</span>  -USR2 <span class="sb">`</span>cat <span class="nv">$pid</span><span class="sb">`</span>
+</span></span><span class="line"><span class="cl"><span class="nb">kill</span>  -WINCH <span class="sb">`</span>cat <span class="nv">$pidbin</span><span class="sb">`</span>
+</span></span><span class="line"><span class="cl"><span class="nb">kill</span>  -HUP <span class="sb">`</span>cat <span class="nv">$pidbin</span><span class="sb">`</span>
+</span></span><span class="line"><span class="cl"><span class="nb">kill</span>  -QUIT <span class="sb">`</span>cat <span class="nv">$pidbin</span><span class="sb">`</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">s<span class="o">()</span> <span class="o">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nb">echo</span> <span class="s2">&#34;Update Successed.&#34;</span> <span class="o">&amp;&amp;</span> <span class="nv">$exec</span> -v
+</span></span><span class="line"><span class="cl">  <span class="o">[</span> -x /tmp/nginx <span class="o">]</span> <span class="o">&amp;&amp;</span> rm -f /tmp/nginx
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="cl">f<span class="o">()</span> <span class="o">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nb">echo</span> <span class="s2">&#34;Update failed.&#34;</span>
+</span></span><span class="line"><span class="cl">  mv -f /tmp/nginx <span class="nv">$exec</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="s2">&#34;Has rolled back.&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nv">$exec</span> -v <span class="p">&amp;</span>&gt; /dev/null <span class="o">&amp;&amp;</span> s <span class="o">||</span> f</span></span></code></pre>
+</div>
+<br>
+<center>  ·End·  </center>]]></description></item><item><title>统计Nginx访问日志中的IP</title><link>https://blog.saintic.com/blog/94.html</link><pubDate>Thu, 27 Oct 2016 00:00:00 +0000</pubDate><author><name>Hiroshi.tao</name></author><guid>https://blog.saintic.com/blog/94.html</guid><description>&lt;p>1、统计nginx访问日志中访问量最大的IP，默认输出前十位，如果你要更改，请修改函数json后common中head为head -n 具体数量。&lt;/p>
+&lt;p>2、脚本中有两个函数，common和json；前者适用于一般nginx访问日志格式，后者适用于json格式日志。&lt;/p></description></item></channel></rss>

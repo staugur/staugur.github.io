@@ -1,1 +1,180 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>随笔 on 一念博客</title><link>https://blog.saintic.com/categories/%E9%9A%8F%E7%AC%94.html</link><description>Recent content in 随笔 on 一念博客</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><lastBuildDate>Fri, 04 Dec 2020 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.saintic.com/categories/%E9%9A%8F%E7%AC%94/index.xml" rel="self" type="application/rss+xml"/><item><title>分享下golang开发picbed-cli（sapic）中的技巧</title><link>https://blog.saintic.com/blog/302.html</link><pubDate>Fri, 04 Dec 2020 00:00:00 +0000</pubDate><guid>https://blog.saintic.com/blog/302.html</guid><description>最近在学习go语言，把之前picbed的命令行cli.py用go重写，在编写过程中，go实现相应功能走了些 弯路，在本文拎出来分享给大家（新手</description></item><item><title>Vuepress使用utterances评论系统</title><link>https://blog.saintic.com/blog/301.html</link><pubDate>Tue, 03 Nov 2020 00:00:00 +0000</pubDate><guid>https://blog.saintic.com/blog/301.html</guid><description>前言 我用过的评论系统先后有：多说-畅言-gitment-valine-isso-utterances 前两者，多说关闭后转到畅言，但后来广告、</description></item><item><title>SDI</title><link>https://blog.saintic.com/post/sdi.html</link><pubDate>Wed, 21 Oct 2020 00:00:00 +0000</pubDate><guid>https://blog.saintic.com/post/sdi.html</guid><description>站点 一个啥也没得的主站: https://www.saintic.com 我的博客: https://blog.saintic.com 文档地址: https://docs.saintic.com 仓库地址: https://github.com/staugur Pypi地址: https://pypi.org/user/saintic/ Git规范 关于git的相关配置（gpg、gitmessage、</description></item><item><title>关于博客迁移的说明</title><link>https://blog.saintic.com/blog/migrate.html</link><pubDate>Tue, 20 Oct 2020 00:00:00 +0000</pubDate><guid>https://blog.saintic.com/blog/migrate.html</guid><description>我的博客之前是自己基于Flask写的程序，先后托管于某云A、某云T，近日由于***原因被ban一次，停了大半天，加之早有迁移为静态站的念头，</description></item><item><title>居大不易，湘水殇灵</title><link>https://blog.saintic.com/post/baijuyi.html</link><pubDate>Sun, 30 Jun 2019 00:00:00 +0000</pubDate><guid>https://blog.saintic.com/post/baijuyi.html</guid><description>《邻女》 娉婷十五胜天仙，白日姮娥旱地莲。 何处闲教鹦鹉语，碧纱窗下绣床前。 《留别》 秋凉卷朝簟，春暖撤夜衾。 虽是无情物，欲别尚沉吟。 况与有情别，</description></item></channel></rss>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title>随笔 - 分类 - 一念博客</title><link>https://blog.saintic.com/categories/%E9%9A%8F%E7%AC%94.html</link><description>随笔 - 分类 - 一念博客</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>me@tcw.im (Hiroshi.tao)</managingEditor><webMaster>me@tcw.im (Hiroshi.tao)</webMaster><lastBuildDate>Fri, 04 Dec 2020 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.saintic.com/categories/%E9%9A%8F%E7%AC%94.html" rel="self" type="application/rss+xml"/><item><title>分享下golang开发picbed-cli（sapic）中的技巧</title><link>https://blog.saintic.com/blog/302.html</link><pubDate>Fri, 04 Dec 2020 00:00:00 +0000</pubDate><author><name>Hiroshi.tao</name></author><guid>https://blog.saintic.com/blog/302.html</guid><description>&lt;p>最近在学习go语言，把之前picbed的命令行cli.py用go重写，在编写过程中，go实现相应功能走了些
+弯路，在本文拎出来分享给大家（新手）。&lt;/p></description></item><item><title>Vuepress使用utterances评论系统</title><link>https://blog.saintic.com/blog/301.html</link><pubDate>Tue, 03 Nov 2020 00:00:00 +0000</pubDate><author><name>Hiroshi.tao</name></author><guid>https://blog.saintic.com/blog/301.html</guid><description><![CDATA[<h2 id="前言" class="headerLink">
+    <a href="#%e5%89%8d%e8%a8%80" class="header-mark"></a>前言</h2><p>我用过的评论系统先后有：多说-畅言-gitment-valine-isso-utterances</p>
+<p>前两者，多说关闭后转到畅言，但后来广告、UI等等问题主动转到gitment，基于github issue的
+评论系统，类似的还有gitalk。</p>
+<p>gitment、gitalk两者设计类似，明显的缺陷是，要求权限过多，且有
+<a href="https://blog.wolfogre.com/posts/security-problem-of-gitment/" target="_blank" rel="noopener noreferrer">安全性争议</a>，
+此外部署起来相对麻烦。</p>]]></description></item><item><title>SDI</title><link>https://blog.saintic.com/post/sdi.html</link><pubDate>Wed, 21 Oct 2020 00:00:00 +0000</pubDate><author><name>Hiroshi.tao</name></author><guid>https://blog.saintic.com/post/sdi.html</guid><description><![CDATA[<h2 id="站点" class="headerLink">
+    <a href="#%e7%ab%99%e7%82%b9" class="header-mark"></a>站点</h2><ul>
+<li>
+<p>一个啥也没得的主站: <a href="https://www.saintic.com" target="_blank" rel="noopener noreferrer">https://www.saintic.com</a></p>
+</li>
+<li>
+<p>我的博客: <a href="https://blog.saintic.com" target="_blank" rel="noopener noreferrer">https://blog.saintic.com</a></p>
+</li>
+<li>
+<p>文档地址: <a href="https://docs.saintic.com" target="_blank" rel="noopener noreferrer">https://docs.saintic.com</a></p>
+</li>
+<li>
+<p>仓库地址: <a href="https://github.com/staugur" target="_blank" rel="noopener noreferrer">https://github.com/staugur</a></p>
+</li>
+<li>
+<p>Pypi地址: <a href="https://pypi.org/user/saintic/" target="_blank" rel="noopener noreferrer">https://pypi.org/user/saintic/</a></p>
+</li>
+</ul>
+<h2 id="git规范" class="headerLink">
+    <a href="#git%e8%a7%84%e8%8c%83" class="header-mark"></a>Git规范</h2><ul>
+<li><a href="/post/git.html" rel="">关于git的相关配置（gpg、gitmessage、hook）</a></li>
+</ul>
+<h2 id="iconfont图标" class="headerLink">
+    <a href="#iconfont%e5%9b%be%e6%a0%87" class="header-mark"></a>Iconfont图标</h2><p>iconfont.css modify:</p>
+<div class="code-block highlight is-open show-line-numbers  tw:group tw:my-2">
+  <div class="
+    
+    tw:flex 
+    tw:flex-row
+    tw:flex-1 
+    tw:justify-between 
+    tw:w-full tw:bg-bgColor-secondary
+    ">      
+    <button 
+      class="
+        code-block-button
+        tw:mx-2 
+        tw:flex
+        tw:flex-row
+        tw:flex-1"
+      aria-hidden="true">
+          <span class="tw:group-[.is-open]:rotate-90 tw:transition-[transform] tw:duration-500 tw:ease-in-out tw:print:hidden! tw:w-min tw:h-min tw:my-1 tw:mx-1"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M285.476 272.971L91.132 467.314c-9.373 9.373-24.569 9.373-33.941 0l-22.667-22.667c-9.357-9.357-9.375-24.522-.04-33.901L188.505 256 34.484 101.255c-9.335-9.379-9.317-24.544.04-33.901l22.667-22.667c9.373-9.373 24.569-9.373 33.941 0L285.475 239.03c9.373 9.372 9.373 24.568.001 33.941z"/></svg></span>
+          <span class="tw:select-none tw:my-1! tw:block">css</span>
+      </button>
+
+   <div class="tw:flex">
+      <button 
+        class="
+          line-number-button
+          tw:mx-2 
+          tw:hidden 
+          tw:group-[.is-open]:block 
+          tw:group-[.show-line-numbers]:text-fgColor-link 
+          tw:print:hidden!" 
+        title="Toggle line numbers"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M61.77 401l17.5-20.15a19.92 19.92 0 0 0 5.07-14.19v-3.31C84.34 356 80.5 352 73 352H16a8 8 0 0 0-8 8v16a8 8 0 0 0 8 8h22.83a157.41 157.41 0 0 0-11 12.31l-5.61 7c-4 5.07-5.25 10.13-2.8 14.88l1.05 1.93c3 5.76 6.29 7.88 12.25 7.88h4.73c10.33 0 15.94 2.44 15.94 9.09 0 4.72-4.2 8.22-14.36 8.22a41.54 41.54 0 0 1-15.47-3.12c-6.49-3.88-11.74-3.5-15.6 3.12l-5.59 9.31c-3.72 6.13-3.19 11.72 2.63 15.94 7.71 4.69 20.38 9.44 37 9.44 34.16 0 48.5-22.75 48.5-44.12-.03-14.38-9.12-29.76-28.73-34.88zM496 224H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16zm0-160H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16zm0 320H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16zM16 160h64a8 8 0 0 0 8-8v-16a8 8 0 0 0-8-8H64V40a8 8 0 0 0-8-8H32a8 8 0 0 0-7.14 4.42l-8 16A8 8 0 0 0 24 64h8v64H16a8 8 0 0 0-8 8v16a8 8 0 0 0 8 8zm-3.91 160H80a8 8 0 0 0 8-8v-16a8 8 0 0 0-8-8H41.32c3.29-10.29 48.34-18.68 48.34-56.44 0-29.06-25-39.56-44.47-39.56-21.36 0-33.8 10-40.46 18.75-4.37 5.59-3 10.84 2.8 15.37l8.58 6.88c5.61 4.56 11 2.47 16.12-2.44a13.44 13.44 0 0 1 9.46-3.84c3.33 0 9.28 1.56 9.28 8.75C51 248.19 0 257.31 0 304.59v4C0 316 5.08 320 12.09 320z"/></svg></button>
+
+      <button 
+        class="
+          wrap-code-button
+          tw:select-none 
+          tw:mx-2 
+          tw:hidden 
+          tw:group-[.is-open]:block 
+          tw:group-[.is-wrap]:text-fgColor-link 
+          tw:print:hidden!" 
+        title="Toggle code wrap"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M16 132h416c8.837 0 16-7.163 16-16V76c0-8.837-7.163-16-16-16H16C7.163 60 0 67.163 0 76v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16z"/></svg></button>
+      
+      <button 
+        class="
+          copy-code-button
+          tw:select-none
+          tw:mx-2 
+          tw:hidden
+          tw:group-[.is-open]:block
+          tw:hover:text-fgColor-link 
+          tw:print:hidden!"
+        title="Copy code">
+          <span class="copy-icon tw:block"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M433.941 65.941l-51.882-51.882A48 48 0 0 0 348.118 0H176c-26.51 0-48 21.49-48 48v48H48c-26.51 0-48 21.49-48 48v320c0 26.51 21.49 48 48 48h224c26.51 0 48-21.49 48-48v-48h80c26.51 0 48-21.49 48-48V99.882a48 48 0 0 0-14.059-33.941zM266 464H54a6 6 0 0 1-6-6V150a6 6 0 0 1 6-6h74v224c0 26.51 21.49 48 48 48h96v42a6 6 0 0 1-6 6zm128-96H182a6 6 0 0 1-6-6V54a6 6 0 0 1 6-6h106v88c0 13.255 10.745 24 24 24h88v202a6 6 0 0 1-6 6zm6-256h-64V48h9.632c1.591 0 3.117.632 4.243 1.757l48.368 48.368a6 6 0 0 1 1.757 4.243V112z"/></svg></span>
+          <span class="check-icon tw:hidden"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"/></svg></span>
+      </button>
+        
+      <button 
+        class="
+          tw:select-none 
+          tw:mx-2 
+          tw:block 
+          tw:group-[.is-open]:hidden 
+          tw:print:hidden!" 
+        disabled
+        aria-hidden="true"><svg class="icon"
+    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M328 256c0 39.8-32.2 72-72 72s-72-32.2-72-72 32.2-72 72-72 72 32.2 72 72zm104-72c-39.8 0-72 32.2-72 72s32.2 72 72 72 72-32.2 72-72-32.2-72-72-72zm-352 0c-39.8 0-72 32.2-72 72s32.2 72 72 72 72-32.2 72-72-32.2-72-72-72z"/></svg></button>
+    </div>
+  </div>
+  <pre style="counter-reset: codeblock;" class="tw:block tw:m-0 tw:p-0"><code 
+    id="codeblock-id-1" 
+    class="
+      chroma 
+      tw:block! 
+      tw:p-0
+      tw:m-0
+      tw:transition-[max-height] 
+      tw:duration-500 
+      tw:ease-in-out 
+      tw:group-[.is-closed]:max-h-0! 
+      tw:group-[.is-wrap]:text-wrap
+      tw:overflow-y-hidden
+      tw:overflow-x-auto
+      tw:scrollbar-thin
+      "><span class="line"><span class="cl"><span class="p">.</span><span class="nc">saintic-icon-0-5</span><span class="p">{</span><span class="k">font-size</span><span class="p">:</span> <span class="mf">0.5</span><span class="kt">em</span><span class="p">;}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nc">saintic-icon-1</span><span class="p">{</span><span class="k">font-size</span><span class="p">:</span> <span class="mi">1</span><span class="kt">em</span><span class="p">;}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nc">saintic-icon-1-5</span><span class="p">{</span><span class="k">font-size</span><span class="p">:</span> <span class="mf">1.5</span><span class="kt">em</span><span class="p">;}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nc">saintic-icon-2</span><span class="p">{</span><span class="k">font-size</span><span class="p">:</span> <span class="mi">2</span><span class="kt">em</span><span class="p">;}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nc">saintic-icon-2-5</span><span class="p">{</span><span class="k">font-size</span><span class="p">:</span> <span class="mf">2.5</span><span class="kt">em</span><span class="p">;}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nc">saintic-icon-3</span><span class="p">{</span><span class="k">font-size</span><span class="p">:</span> <span class="mi">3</span><span class="kt">em</span><span class="p">;}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nc">saintic-icon-3-5</span><span class="p">{</span><span class="k">font-size</span><span class="p">:</span> <span class="mf">3.5</span><span class="kt">em</span><span class="p">;}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nc">saintic-icon-4</span><span class="p">{</span><span class="k">font-size</span><span class="p">:</span> <span class="mi">4</span><span class="kt">em</span><span class="p">;}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nc">saintic-icon-4-5</span><span class="p">{</span><span class="k">font-size</span><span class="p">:</span> <span class="mf">4.5</span><span class="kt">em</span><span class="p">;}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nc">saintic-icon-5</span><span class="p">{</span><span class="k">font-size</span><span class="p">:</span> <span class="mi">5</span><span class="kt">em</span><span class="p">;}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nc">saintic-icon-spin</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kp">-webkit-</span><span class="k">animation</span><span class="p">:</span> <span class="n">saintic-icon-spin</span> <span class="mi">3</span><span class="kt">s</span> <span class="kc">infinite</span> <span class="kc">linear</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">animation</span><span class="p">:</span> <span class="n">saintic-icon-spin</span> <span class="mi">3</span><span class="kt">s</span> <span class="kc">infinite</span> <span class="kc">linear</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nc">saitnic-icon-pulse</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kp">-webkit-</span><span class="k">animation</span><span class="p">:</span> <span class="n">saintic-icon-spin</span> <span class="mi">1</span><span class="kt">s</span> <span class="kc">infinite</span> <span class="nb">steps</span><span class="p">(</span><span class="mi">8</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">animation</span><span class="p">:</span> <span class="n">saintic-icon-spin</span> <span class="mi">1</span><span class="kt">s</span> <span class="kc">infinite</span> <span class="nb">steps</span><span class="p">(</span><span class="mi">8</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">@</span><span class="k">-webkit-keyframes</span> <span class="nt">saintic-icon-spin</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">0</span><span class="o">%</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="kp">-webkit-</span><span class="k">transform</span><span class="p">:</span> <span class="nb">rotate</span><span class="p">(</span><span class="mi">0</span><span class="kt">deg</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="k">transform</span><span class="p">:</span> <span class="nb">rotate</span><span class="p">(</span><span class="mi">0</span><span class="kt">deg</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">100</span><span class="o">%</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="kp">-webkit-</span><span class="k">transform</span><span class="p">:</span> <span class="nb">rotate</span><span class="p">(</span><span class="mi">360</span><span class="kt">deg</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="k">transform</span><span class="p">:</span> <span class="nb">rotate</span><span class="p">(</span><span class="mi">360</span><span class="kt">deg</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">@</span><span class="k">keyframes</span> <span class="nt">saintic-icon-spin</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">0</span><span class="o">%</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="kp">-webkit-</span><span class="k">transform</span><span class="p">:</span> <span class="nb">rotate</span><span class="p">(</span><span class="mi">0</span><span class="kt">deg</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="k">transform</span><span class="p">:</span> <span class="nb">rotate</span><span class="p">(</span><span class="mi">0</span><span class="kt">deg</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">100</span><span class="o">%</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="kp">-webkit-</span><span class="k">transform</span><span class="p">:</span> <span class="nb">rotate</span><span class="p">(</span><span class="mi">360</span><span class="kt">deg</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="k">transform</span><span class="p">:</span> <span class="nb">rotate</span><span class="p">(</span><span class="mi">360</span><span class="kt">deg</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre>
+</div>
+<p>iconfont.css compress:</p>]]></description></item><item><title>关于博客迁移的说明</title><link>https://blog.saintic.com/blog/migrate.html</link><pubDate>Tue, 20 Oct 2020 00:00:00 +0000</pubDate><author><name>Hiroshi.tao</name></author><guid>https://blog.saintic.com/blog/migrate.html</guid><description>&lt;p>我的博客之前是自己基于Flask写的程序，先后托管于某云A、某云T，近日由于***原因被ban一次，停了大半天，加之早有迁移为静态站的念头，故趁此机会全站部署到GitHub Pages！&lt;/p></description></item><item><title>居大不易，湘水殇灵</title><link>https://blog.saintic.com/post/baijuyi.html</link><pubDate>Sun, 30 Jun 2019 00:00:00 +0000</pubDate><author><name>Hiroshi.tao</name></author><guid>https://blog.saintic.com/post/baijuyi.html</guid><description><![CDATA[<p></p><p>《邻女》</p><blockquote><p>娉婷十五胜天仙，白日姮娥旱地莲。</p><p>何处闲教鹦鹉语，碧纱窗下绣床前。</p></blockquote><p><br></p><p>《留别》
+</p><blockquote><p>秋凉卷朝簟，春暖撤夜衾。
+</p><p>虽是无情物，欲别尚沉吟。
+</p><p>况与有情别，别随情浅深。
+</p><p>二年欢笑意，一旦东西心。
+</p><p>独留诚可念，同行力不任。
+</p><p>前事讵能料，后期谅难寻。
+</p><p>唯有潺湲泪，不惜共沾襟。</p></blockquote>]]></description></item></channel></rss>
